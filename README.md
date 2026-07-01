@@ -4,6 +4,26 @@
 [![Docker Image Version (tag)](https://img.shields.io/docker/v/adcircorg/adcirc/v56.2.1?logo=docker&label=adcircorg%2Fadcirc)](https://hub.docker.com/r/adcircorg/adcirc)
 [![Documentation](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://adcirc.github.io/adcirc/)
 
+## Repository Notes
+
+This repository contains a modified ADCIRC/SWAN source snapshot for ADCIRC+SWAN
+experiments that use SWAN TPAR boundary forcing.
+
+The local changes focus on:
+
+* Handling `TPAR` boundary data in `thirdparty/swan/swanmain.ftn` by reading
+  time-varying parametric wave boundary records, updating the SWAN boundary
+  time bookkeeping, and generating the corresponding parametric spectrum.
+* Adding a marker-order fallback in `thirdparty/swan/SwanBpntlist.ftn90` for
+  ADCIRC-coupled parallel runs where a PE-local subdomain contains only an
+  open fragment of the global boundary. This keeps `BOUNDSPEC SIDE k` usable
+  for ADCIRC boundary node strings instead of stopping when SWAN cannot build a
+  closed boundary polygon on that subdomain.
+
+These modifications are intended to support nonstationary SWAN boundary
+conditions in coupled ADCIRC+SWAN workflows while preserving the upstream
+ADCIRC project layout and build system.
+
 
 ADCIRC is a system of computer programs for solving time-dependent, free surface circulation and transport problems in
 two and three dimensions. These programs use the finite element method in space allowing the use of highly flexible,
